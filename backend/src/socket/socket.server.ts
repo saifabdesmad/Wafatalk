@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { Server as SocketIOServer } from 'socket.io';
 import { createAdapter } from '@socket.io/redis-adapter';
 import { Redis } from 'ioredis';
@@ -98,6 +99,10 @@ export function updateUserInActiveSalons(
 }
 
 export function setupSocketServer(server: any, jwtVerify: (token: string) => any) {
+  const salonInvites = new Map<string, {
+    id: string; salonId: string; name: string; isPrivate: boolean;
+    senderId: string; senderName: string; friendId: string;
+  }>();
   const allowedOrigins = env.FRONTEND_URL.split(',').map((u) => u.trim());
 
   const io = new SocketIOServer(server, {
@@ -274,20 +279,70 @@ export function setupSocketServer(server: any, jwtVerify: (token: string) => any
     // =========================================================================
     // 1. SALON ROOM EVENTS (PUBLIC & GROUP SALONS - MULTI-USER CHAT, AUDIO & VIDEO)
     // =========================================================================
-    socket.on('salon:join', async ({ salonId, accessCode, inviteToken }) => {
+    for (const invite of salonInvites.values()) {
+      if (invite.friendId === user.id) socket.emit('salon:invite_received', invite);
+    }
+
+    socket.on('salon:invite_dismiss', (id) => {
+      if (salonInvites.get(id)?.friendId === user.id) salonInvites.delete(id);
+    });
+
+    socket.on('salon:invite', async (payload, reply) => {
+      if (typeof reply !== 'function') return;
+      const { salonId, friendId } = payload || {};
+      if (typeof salonId !== 'string' || typeof friendId !== 'string' ||
+          friendId === user.id || !socket.rooms.has(`salon:${salonId}`)) {
+        return reply({ error: 'Rejoignez le salon avant d’inviter un ami.' });
+      }
+
+      try {
+        const directions = [{ userId: user.id, friendId }, { userId: friendId, friendId: user.id }];
+        const [friendship, block, salon] = await Promise.all([
+          prisma.friendship.findFirst({ where: { status: 'ACCEPTED', OR: directions } }),
+          prisma.blockedUser.findFirst({ where: { OR: directions.map(pair => ({
+            blockerId: pair.userId, blockedId: pair.friendId,
+          })) } }),
+          prisma.salon.findUnique({ where: { id: salonId }, select: { name: true, isPrivate: true } }),
+        ]);
+        if (!friendship || block || !salon || !socket.rooms.has(`salon:${salonId}`)) {
+          return reply({ error: 'Cette invitation ne peut pas être envoyée.' });
+        }
+
+        const sent = [...salonInvites.values()].filter(invite => invite.senderId === user.id);
+        const prior = sent.find(invite => invite.friendId === friendId && invite.salonId === salonId);
+        if (prior) return reply({ ok: true });
+        if (sent.length >= 30) return reply({ error: 'Trop d’invitations en attente.' });
+
+        const id = randomUUID();
+        const invite = { id, salonId, ...salon, senderId: user.id, senderName: user.displayName || user.username, friendId };
+        salonInvites.set(id, invite);
+        setTimeout(() => salonInvites.delete(id), 60 * 60 * 1000).unref();
+        io.to(`user:${friendId}`).emit('salon:invite_received', invite);
+        reply({ ok: true });
+      } catch {
+        reply({ error: 'Impossible d’envoyer l’invitation.' });
+      }
+    });
+
+    socket.on('salon:join', async ({ salonId, accessCode, inviteToken, friendInviteId }) => {
       if (!salonId) return;
 
       const clientIp = getSocketClientIp(socket);
 
       // Verify access, bans, and private access codes
       try {
+        const invite = salonInvites.get(friendInviteId);
+        const invited = Boolean(invite && invite.friendId === user.id && invite.salonId === salonId);
+        if (friendInviteId && !invited) throw new Error('INVITE_EXPIRED: Cette invitation a expiré.');
         const { salon, isOwner } = await SalonsService.checkAccess(
           salonId,
           user.id,
           clientIp,
           accessCode,
-          inviteToken
+          inviteToken,
+          invited
         );
+        if (invited) salonInvites.delete(friendInviteId);
 
         const room = `salon:${salonId}`;
         socket.join(room);

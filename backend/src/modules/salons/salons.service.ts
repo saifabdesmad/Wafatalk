@@ -142,7 +142,7 @@ export class SalonsService {
       bannerUrl: salon.bannerUrl,
       isPrivate: salon.isPrivate,
       accessCode: isOwner ? salon.accessCode : undefined,
-      inviteToken: salon.inviteToken,
+      inviteToken: isOwner ? salon.inviteToken : undefined,
       ownerId: salon.ownerId,
       owner: salon.owner,
       members: salon.members,
@@ -208,7 +208,7 @@ export class SalonsService {
     };
   }
 
-  static async checkAccess(salonId: string, userId?: string, ipAddress?: string, accessCode?: string, inviteToken?: string) {
+  static async checkAccess(salonId: string, userId?: string, ipAddress?: string, accessCode?: string, inviteToken?: string, invited = false) {
     const salon = await prisma.salon.findUnique({
       where: { id: salonId },
     });
@@ -255,7 +255,7 @@ export class SalonsService {
     }
 
     // Direct Invite Token match
-    if (inviteToken && salon.inviteToken && inviteToken.trim() === salon.inviteToken.trim()) {
+    if (invited || (typeof inviteToken === 'string' && salon.inviteToken && inviteToken.trim() === salon.inviteToken.trim())) {
       return { allowed: true, salon };
     }
 

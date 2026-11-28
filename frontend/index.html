@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#0d837d">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261128b">
+  <link rel="stylesheet" href="styles.css?v=20261128-invites">
 </head>
 <body>
 
@@ -61,16 +61,11 @@
             <img src="assets/wafatalk-logo.png" alt="WafaTalk Logo" class="brand-logo-large">
           </div>
           
-          <div class="showcase-badge-pill">
-            <span class="badge-dot-live"></span>
-            <span class="badge-text">Salons vocaux &amp; messagerie en temps r&eacute;el</span>
-          </div>
-
-          <h1 class="showcase-title">
-            La voix et le direct, <span class="highlight-teal">pens&eacute;s pour vos cercles</span>.
+<h1 class="showcase-title">
+            On se retrouve <span class="highlight-teal">en salon&nbsp;?</span>
           </h1>
           <p class="showcase-subtitle">
-            Rejoignez des salons th&eacute;matiques, &eacute;changez spontan&eacute;ment en haute fid&eacute;lit&eacute; et retrouvez vos proches dans un espace fluide, priv&eacute; et s&eacute;curis&eacute;.
+            Entrez dans une conversation vocale ou ouvrez un salon pour vos amis.
           </p>
         </div>
 
@@ -236,7 +231,7 @@
           <!-- LOGIN FORM -->
           <form id="formLogin" class="auth-form active">
             <div class="form-title-group">
-              <h2 class="form-title">Bon retour parmi nous !</h2>
+              <h2 class="form-title">Connexion</h2>
               <p class="form-desc">Entrez vos identifiants pour rejoindre vos salons préférés.</p>
             </div>
 
@@ -289,7 +284,7 @@
           <!-- REGISTER FORM -->
           <form id="formRegister" class="auth-form hidden">
             <div class="form-title-group">
-              <h2 class="form-title">Rejoignez l'univers WafaTalk</h2>
+              <h2 class="form-title">Créer un compte</h2>
               <p class="form-desc">Créez votre profil en quelques secondes et retrouvez vos proches.</p>
             </div>
 
@@ -551,7 +546,7 @@
               <div class="profile-dropdown-divider"></div>
               <button type="button" class="dropdown-item" id="btnViewProfile">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                <span>Mon Profil & Statut</span>
+                <span>Mon profil</span>
               </button>
               <button type="button" class="dropdown-item" id="btnOpenSettings">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
@@ -579,15 +574,11 @@
         <!-- Welcome Hero Banner -->
         <section class="hub-hero-banner glass-card">
           <div class="hero-left">
-            <div class="hero-tag">
-              <span class="live-dot pulse"></span>
-              <span>Communauté WafaTalk Active</span>
-            </div>
-            <h2 class="hero-title">
-              Heureux de vous revoir sur <span class="highlight-coral" id="heroUserGreeting">WafaTalk</span> !
+<h2 class="hero-title">
+              Bonjour, <span class="highlight-coral" id="heroUserGreeting">WafaTalk</span> !
             </h2>
             <p class="hero-text">
-              12 de vos amis sont actuellement en vocal. Rejoignez un salon ou créez votre propre espace de discussion.
+              Choisissez un salon pour écouter ou prendre la parole.
             </p>
             <div class="hero-action-row">
               <button type="button" class="btn btn-primary" id="btnQuickJoinTrending">
@@ -938,7 +929,7 @@
         </div>
         <div class="gift-header-titles">
           <div class="gift-title-row">
-            <h2 class="gift-modal-title" id="giftShopTitle">Coup de C&oelig;ur &amp; Cadeaux</h2>
+            <h2 class="gift-modal-title" id="giftShopTitle">Offrir un cadeau</h2>
             <div class="gift-user-points-badge" id="giftUserPointsBadge" title="Votre solde actuel de points WafaTalk">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
@@ -946,7 +937,7 @@
               <span id="giftModalBalance">450</span> pts
             </div>
           </div>
-          <p class="gift-modal-desc">Offrez une attention, brisez la glace avec des accroches originales et illuminez vos rencontres !</p>
+          <p class="gift-modal-desc">Choisissez un cadeau et son destinataire. Les prix sont indiqués en points.</p>
         </div>
         <button type="button" class="icon-btn modal-close-btn" id="btnCloseGiftModal" aria-label="Fermer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -1300,6 +1291,14 @@
             <span class="share-code-label">Code d'accès :</span>
             <strong class="share-code-val" id="shareSalonCode">----</strong>
             <button type="button" class="btn-copy-code" id="btnCopySalonCode" title="Copier le code">Copier</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="salonInviteFriend">Inviter un ami sur WafaTalk</label>
+          <div class="salon-invite-friend-row">
+            <select id="salonInviteFriend"><option value="">Choisir un ami</option></select>
+            <button type="button" class="btn btn-primary btn-sm" id="salonInviteSend" disabled>Inviter</button>
           </div>
         </div>
 
@@ -2129,7 +2128,7 @@
         </div>
         <div>
           <h2 class="gift-modal-title" id="profileStatusModalTitle">Mon Profil & Statut</h2>
-          <p class="gift-modal-desc">Personnalisez votre identité, votre avatar et votre statut en temps réel.</p>
+          <p class="gift-modal-desc">Choisissez le nom, la photo et le statut visibles par les autres membres.</p>
         </div>
         <button type="button" class="icon-btn modal-close-btn" id="btnCloseProfileModal" aria-label="Fermer la boîte de dialogue">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -2350,8 +2349,8 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         </div>
         <div>
-          <h2 class="gift-modal-title" id="settingsModalTitle">Paramètres WafaTalk</h2>
-          <p class="gift-modal-desc">Gérez vos périphériques audio, votre sécurité et vos préférences.</p>
+          <h2 class="gift-modal-title" id="settingsModalTitle">Paramètres</h2>
+          <p class="gift-modal-desc">Réglez votre micro, votre compte et l’apparence de WafaTalk.</p>
         </div>
         <button type="button" class="icon-btn modal-close-btn" id="btnCloseSettingsModal" aria-label="Fermer les paramètres">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -2359,16 +2358,16 @@
       </div>
 
       <!-- Segmented Navigation Pills Bar -->
-      <div class="settings-nav-pills" role="tablist">
-        <button type="button" class="settings-nav-pill settings-tab-btn active" id="tabSettingsAudio" role="tab" aria-selected="true" data-tab="tabPaneAudio">
+      <div class="settings-nav-pills" role="tablist" aria-label="Paramètres">
+        <button type="button" class="settings-nav-pill settings-tab-btn active" id="tabSettingsAudio" role="tab" aria-controls="tabPaneAudio" tabindex="0" aria-selected="true" data-tab="tabPaneAudio">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
-          <span>Audio & Voix</span>
+          <span>Audio</span>
         </button>
-        <button type="button" class="settings-nav-pill settings-tab-btn" id="tabSettingsAccount" role="tab" aria-selected="false" data-tab="tabPaneAccount">
+        <button type="button" class="settings-nav-pill settings-tab-btn" id="tabSettingsAccount" role="tab" aria-controls="tabPaneAccount" tabindex="-1" aria-selected="false" data-tab="tabPaneAccount">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-          <span>Compte & Sécurité</span>
+          <span>Compte</span>
         </button>
-        <button type="button" class="settings-nav-pill settings-tab-btn" id="tabSettingsPrefs" role="tab" aria-selected="false" data-tab="tabPanePrefs">
+        <button type="button" class="settings-nav-pill settings-tab-btn" id="tabSettingsPrefs" role="tab" aria-controls="tabPanePrefs" tabindex="-1" aria-selected="false" data-tab="tabPanePrefs">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
           <span>Apparence</span>
         </button>
@@ -2378,7 +2377,7 @@
       <div class="modal-scrollable-body settings-panes-wrapper">
 
         <!-- TAB 1 : AUDIO & VOIX -->
-        <div class="settings-tab-pane active" id="tabPaneAudio" role="tabpanel">
+        <div class="settings-tab-pane active" id="tabPaneAudio" role="tabpanel" aria-labelledby="tabSettingsAudio">
           <!-- Card: Microphone Input -->
           <div class="settings-section-card">
             <div class="settings-card-header">
@@ -2510,7 +2509,7 @@
         </div>
 
         <!-- TAB 2 : COMPTE & SÉCURITÉ -->
-        <div class="settings-tab-pane" id="tabPaneAccount" role="tabpanel">
+        <div class="settings-tab-pane" id="tabPaneAccount" role="tabpanel" aria-labelledby="tabSettingsAccount">
           <!-- Summary Box -->
           <div class="settings-section-card">
             <div class="settings-card-header">
@@ -2626,7 +2625,7 @@
         </div>
 
         <!-- TAB 3 : APPARENCE & SALONS -->
-        <div class="settings-tab-pane" id="tabPanePrefs" role="tabpanel">
+        <div class="settings-tab-pane" id="tabPanePrefs" role="tabpanel" aria-labelledby="tabSettingsPrefs">
           <!-- Theme selector cards -->
           <div class="settings-section-card">
             <div class="settings-card-header">
@@ -2874,6 +2873,7 @@
   <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
 
   <!-- Main JavaScript File -->
-  <script src="app.js?v=20261128c"></script>
+  <script src="app.js?v=20261128-invites"></script>
+  <aside id="salonInviteNotifications" class="salon-invite-notifications" aria-label="Invitations aux salons" aria-live="polite"></aside>
 </body>
 </html>

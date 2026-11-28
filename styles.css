@@ -10904,3 +10904,86 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     animation: none !important;
   }
 }
+
+/* Conversation surfaces and shared interaction states */
+[data-theme="light"] {
+  --text-muted: #506764;
+  --teal-primary: #08756e;
+}
+[data-theme="dark"] {
+  --text-muted: #9aafab;
+}
+.showcase-header { gap: 16px; }
+.showcase-title { max-width: 16ch; text-wrap: balance; }
+.showcase-subtitle, .hero-text, .gift-modal-desc { text-wrap: pretty; }
+.brand-logo-large { filter: none; }
+.product-preview-window, .product-preview-window:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-medium);
+}
+.hub-hero-banner, .profile-hero-card { background: var(--bg-surface); }
+.hub-hero-banner::before, .hub-hero-banner::after { content: none; }
+.hero-title, .gift-modal-title, .form-title { letter-spacing: -.025em; text-wrap: balance; }
+.gift-card-item:hover, .stage-avatar-card:hover { transform: none; }
+.gift-card-title, .stage-user-name, .user-profile-display-name { overflow-wrap: anywhere; }
+.gift-card-item:focus-within { border-color: var(--border-focus); }
+.modal-scrollable-body { min-height: 0; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.settings-nav-pill, .modal-close-btn, .gift-card-action-btn { min-height: 44px; }
+.modal-close-btn { min-width: 44px; flex-shrink: 0; }
+.settings-nav-pill { white-space: normal; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .profile-modal-container, .settings-modal-container {
+    max-height: calc(100dvh - 24px);
+    padding: 16px;
+  }
+  .settings-nav-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .settings-nav-pill { min-width: 0; padding-inline: 4px; }
+  .gift-modal-header { align-items: flex-start; }
+  .modal-scrollable-body input:not([type="range"]):not([type="checkbox"]), .modal-scrollable-body select,
+  .modal-scrollable-body textarea { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gift-card-item.is-highlighted, .pulse, .badge-dot-live, .stage-avatar-card.is-gift-gleam::after {
+    animation: none;
+  }
+}
+
+.salon-invite-friend-row {
+  display: flex;
+  gap: 8px;
+}
+.salon-invite-friend-row select {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+}
+.salon-invite-notifications {
+  position: fixed;
+  z-index: 10001;
+  inset-inline-end: 16px;
+  bottom: 16px;
+  width: min(340px, calc(100% - 32px));
+  max-height: 55dvh;
+  overflow: auto;
+}
+.salon-invite-notifications > div {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  margin-block: 8px;
+  padding: 12px;
+}
+.salon-invite-notifications p {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.salon-invite-notifications button + button { margin-inline-start: 8px; }

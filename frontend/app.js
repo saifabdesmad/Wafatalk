@@ -3323,7 +3323,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // A. Open Live Salon
-  async function openLiveSalon(salon, accessCode, inviteToken) {
+  async function openLiveSalon(salon, accessCode, inviteToken, friendInviteId) {
     if (!salon) return;
 
     // Check if private and not owner (SuperAdmin bypasses all access codes)
@@ -3333,7 +3333,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (salon.isPrivate && !isOwner && !isSuperAdmin) {
       // 1. If neither code nor token was provided, prompt user
-      if (!accessCode && !salon.accessCode && !inviteToken) {
+      if (!accessCode && !salon.accessCode && !inviteToken && !friendInviteId) {
         openPrivateSalonPrompt(salon);
         return;
       }
@@ -3347,6 +3347,8 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
     }
+
+    if (state.currentRoom && state.currentRoom.id !== salon.id) closeLiveSalon();
 
     state.currentRoom = {
       ...salon,
@@ -3481,6 +3483,7 @@ document.addEventListener('DOMContentLoaded', () => {
         salonId: salon.id,
         accessCode: accessCode || salon.accessCode,
         inviteToken: inviteToken || salon.inviteToken,
+        friendInviteId,
       });
     }
   }
@@ -6384,6 +6387,26 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // SALON SHARE & SOCIAL INVITATION CONTROLLER (WHATSAPP, MESSENGER, INSTAGRAM)
   // =========================================================================
+  const salonInviteFriend = document.getElementById('salonInviteFriend');
+  const salonInviteSend = document.getElementById('salonInviteSend');
+
+  salonInviteFriend?.addEventListener('change', () => {
+    salonInviteSend.disabled = !salonInviteFriend.value;
+  });
+
+  salonInviteSend?.addEventListener('click', () => {
+    const salonId = state.currentRoom?.id;
+    const friendId = salonInviteFriend.value;
+    if (!salonId || !friendId) return;
+    if (!socket?.connected) return showToast('Connexion au serveur indisponible.', 'coral');
+    salonInviteSend.disabled = true;
+    socket.timeout(5000).emit('salon:invite', { salonId, friendId }, (error, result) => {
+      salonInviteSend.disabled = !salonInviteFriend.value;
+      const message = error ? 'Le serveur ne répond pas.' : result?.error;
+      showToast(message || 'Invitation envoyée.', message ? 'coral' : 'teal');
+    });
+  });
+
   function openSalonShareModal() {
     if (!state.currentRoom) return;
     const salon = state.currentRoom;
@@ -6407,11 +6430,13 @@ document.addEventListener('DOMContentLoaded', () => {
     let inviteUrl = `${baseUrl}#salon=${encodeURIComponent(salonKey)}`;
     if (salon.inviteToken) {
       inviteUrl += `&token=${encodeURIComponent(salon.inviteToken)}`;
-    } else if (salon.accessCode) {
-      inviteUrl += `&code=${encodeURIComponent(salon.accessCode)}`;
     }
 
     if (shareInviteLinkInput) shareInviteLinkInput.value = inviteUrl;
+    salonInviteFriend.replaceChildren(new Option(myFriendsList.length ? 'Choisir un ami' : 'Aucun ami disponible', ''),
+      ...myFriendsList.map(friend => new Option(friend.displayName || friend.username, friend.id)));
+    salonInviteFriend.disabled = !myFriendsList.length;
+    salonInviteSend.disabled = true;
     salonShareModal?.classList.remove('hidden');
   }
 
@@ -6451,24 +6476,22 @@ document.addEventListener('DOMContentLoaded', () => {
   btnShareWhatsApp?.addEventListener('click', () => {
     const salon = state.currentRoom;
     const link = shareInviteLinkInput?.value || window.location.href;
-    const codeText = salon?.accessCode ? `\n Code d'accès : *${salon.accessCode}*` : '';
-    const text = `Rejoins-moi dans le salon "${salon?.name || 'WafaTalk'}" sur WafaTalk ! \nLien direct : ${link}${codeText}`;
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+    const text = `Rejoins-moi dans le salon "${salon?.name || 'WafaTalk'}" sur WafaTalk ! \nLien direct : ${link}`;
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   });
 
-  btnShareMessenger?.addEventListener('click', () => {
-    const link = shareInviteLinkInput?.value || window.location.href;
-    navigator.clipboard?.writeText(link).catch(() => {});
-    showToast('Lien copié ! Ouverture de Messenger...', 'teal');
-    window.open(`https://www.messenger.com/t/`, '_blank');
-  });
+  function openShareInbox(url, name) {
+    const link = shareInviteLinkInput?.value;
+    if (!link) return;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    navigator.clipboard?.writeText(link).then(
+      () => showToast('Lien copié. Collez-le dans une conversation ' + name + '.', 'teal'),
+      () => showToast('Copiez le lien dans la fenêtre d’invitation.', 'coral')
+    );
+  }
 
-  btnShareInstagram?.addEventListener('click', () => {
-    const link = shareInviteLinkInput?.value || window.location.href;
-    navigator.clipboard?.writeText(link).catch(() => {});
-    showToast('Lien copié ! Collez-le dans vos stories ou messages Instagram ', 'teal');
-    window.open(`https://www.instagram.com/direct/inbox/`, '_blank');
-  });
+  btnShareMessenger?.addEventListener('click', () => openShareInbox('https://www.messenger.com/', 'Messenger'));
+  btnShareInstagram?.addEventListener('click', () => openShareInbox('https://www.instagram.com/direct/inbox/', 'Instagram'));
 
   // =========================================================================
   // SALON ADMIN MODERATION & BAN CONTROLLER (MUTE, CUT CAM, BAN USER, BAN IP, PROMOTE/REVOKE ADMIN)
@@ -7721,6 +7744,7 @@ document.addEventListener('DOMContentLoaded', () => {
     settingsTabs.forEach(tab => {
       const match = tab.getAttribute('data-tab') === targetPaneId;
       tab.classList.toggle('active', match);
+      tab.tabIndex = match ? 0 : -1;
       tab.setAttribute('aria-selected', match ? 'true' : 'false');
     });
 
@@ -7734,7 +7758,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  settingsTabs.forEach(tab => {
+  settingsTabs.forEach((tab, index) => {
+    tab.addEventListener('keydown', event => {
+      const last = settingsTabs.length - 1;
+      const destinations = {
+        ArrowLeft: index === 0 ? last : index - 1,
+        ArrowRight: index === last ? 0 : index + 1,
+        Home: 0,
+        End: last,
+      };
+      const next = settingsTabs[destinations[event.key]];
+      if (!next) return;
+      event.preventDefault();
+      switchSettingsTab(next.dataset.tab);
+      next.focus();
+    });
     tab.addEventListener('click', () => {
       const target = tab.getAttribute('data-tab');
       if (target) switchSettingsTab(target);
@@ -9700,10 +9738,40 @@ document.addEventListener('DOMContentLoaded', () => {
         activeOnlineUserIds.add(state.currentUser.username);
       }
       socket.emit('presence:request_all');
+      checkUrlSalonInvite();
       refreshFriendData().then(() => renderFriends());
     });
 
     // Real-time snapshot of all currently online users upon connection
+    socket.on('salon:invite_received', ({ id, salonId, name, isPrivate, senderName }) => {
+      const list = document.getElementById('salonInviteNotifications');
+      if (document.getElementById('salonInvite-' + id)) return;
+      const notice = document.createElement('div');
+      notice.id = 'salonInvite-' + id;
+      const message = document.createElement('p');
+      message.textContent = senderName + ' vous invite dans « ' + name + ' ».';
+      const join = document.createElement('button');
+      join.type = 'button';
+      join.className = 'btn btn-primary btn-sm';
+      join.textContent = 'Rejoindre';
+      join.onclick = () => {
+        if (!socket?.connected) return showToast('Connexion au serveur indisponible.', 'coral');
+        if (state.currentRoom?.id !== salonId) openLiveSalon({ id: salonId, name, isPrivate }, null, null, id);
+        else socket.emit('salon:invite_dismiss', id);
+        notice.remove();
+      };
+      const dismiss = document.createElement('button');
+      dismiss.type = 'button';
+      dismiss.className = 'btn btn-secondary btn-sm';
+      dismiss.textContent = 'Ignorer';
+      dismiss.onclick = () => {
+        socket.emit('salon:invite_dismiss', id);
+        notice.remove();
+      };
+      notice.append(message, join, dismiss);
+      list.append(notice);
+    });
+
     socket.on('presence:initial', ({ onlineUserIds }) => {
       activeOnlineUserIds.clear();
       if (Array.isArray(onlineUserIds)) {
@@ -10075,7 +10143,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Active Roster received upon joining salon
-    socket.on('salon:roster', async ({ salonId, participants }) => {
+    socket.on('salon:roster', async ({ salonId, participants, inviteToken }) => {
+      if (state.currentRoom?.id === salonId && inviteToken) state.currentRoom.inviteToken = inviteToken;
       if (!state.currentRoom || state.currentRoom.id !== salonId) return;
       handleSalonRosterSync(participants);
     });
@@ -12908,6 +12977,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 16. URL Invite Link Auto-Join Handler
   function checkUrlSalonInvite() {
+    if (!socket?.connected || !state.currentUser?.id) return;
     try {
       const hash = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : '';
       const search = window.location.search.startsWith('?') ? window.location.search.slice(1) : '';
@@ -12917,6 +12987,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const tokenParam = params.get('token');
 
       if (salonParam) {
+        for (const key of ['salon', 'token', 'code']) params.delete(key);
+        const remainder = params.toString();
+        history.replaceState(null, '', location.pathname + (hash ? location.search : remainder ? '?' + remainder : '') + (hash && remainder ? '#' + remainder : ''));
         setTimeout(() => {
           const match = salonsData.find(s => s.id === salonParam || s.slug === salonParam);
           if (match) {
