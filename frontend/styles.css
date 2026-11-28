@@ -2908,6 +2908,8 @@ a {
 }
 
 .stage-avatar-card {
+  --stage-role-color: #000;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2931,7 +2933,8 @@ a {
 .stage-avatar-card.has-video {
   padding: 0;
   background: #0f172a;
-  border: 2px solid var(--teal-medium);
+  border: 2px solid var(--stage-role-color);
+  box-shadow: var(--shadow-sm);
   min-height: 180px;
   aspect-ratio: 4 / 3;
 }
@@ -3051,7 +3054,11 @@ a {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--bg-surface-elevated);
+  border: 3px solid var(--stage-role-color);
+}
+
+.stage-avatar-card.role-user .stage-avatar-img {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 45%);
 }
 
 .stage-avatar-card.is-speaking {
@@ -3059,9 +3066,19 @@ a {
   box-shadow: 0 0 0 2px var(--teal-primary);
 }
 
-.stage-avatar-card.is-speaking .stage-avatar-img {
-  border-color: var(--teal-primary);
-  box-shadow: 0 0 0 2px var(--teal-primary);
+.stage-avatar-card.has-video.is-speaking,
+.stage-avatar-card.has-video:hover {
+  border-color: var(--stage-role-color);
+}
+
+.stage-participant-role {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .stage-user-name {
@@ -8861,188 +8878,17 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: #34d399;
 }
 
-/* ========================================================================= */
-/* SALON HIERARCHICAL ROLE BADGES & AVATAR RINGS                             */
-/* Propriétaire: ROUGE | Admin: VERT | SuperAdmin: BLEU | Membre: NOIR       */
-/* ========================================================================= */
-
-/* Avatar Image Rings (Around Avatar) */
-.stage-avatar-card.role-owner .stage-avatar-img {
-  border: 2px solid #ef4444 !important;
-  box-shadow: none !important;
+/* Salon participant rings */
+.stage-avatar-card.role-owner {
+  --stage-role-color: #ef4444;
 }
 
-.stage-avatar-card.role-admin .stage-avatar-img {
-  border: 2px solid #10b981 !important;
-  box-shadow: none !important;
+.stage-avatar-card.role-admin {
+  --stage-role-color: #10b981;
 }
 
-.stage-avatar-card.role-superadmin .stage-avatar-img {
-  border: 2px solid var(--teal-primary) !important;
-  box-shadow: none !important;
-}
-
-.stage-avatar-card.role-user .stage-avatar-img {
-  border: 2px solid var(--border-medium) !important;
-  box-shadow: none !important;
-}
-
-/* Speaking indicators themed by role (crisp hairline ring without neon halos) */
-.stage-avatar-card.role-owner.is-speaking .stage-avatar-img {
-  box-shadow: 0 0 0 2.5px #ef4444 !important;
-}
-
-.stage-avatar-card.role-admin.is-speaking .stage-avatar-img {
-  box-shadow: 0 0 0 2.5px #10b981 !important;
-}
-
-.stage-avatar-card.role-superadmin.is-speaking .stage-avatar-img {
-  box-shadow: 0 0 0 2.5px var(--teal-primary) !important;
-}
-
-/* Badge dot on corner of avatar */
-.stage-avatar-ring-badge {
-  position: absolute;
-  bottom: -2px;
-  right: -2px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  z-index: 5;
-  border: 2px solid var(--bg-surface, #1e293b);
-  line-height: 1;
-}
-.stage-avatar-ring-badge.badge-owner {
-  background: #ef4444;
-  color: #fff;
-  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.6);
-}
-.stage-avatar-ring-badge.badge-admin {
-  background: #10b981;
-  color: #fff;
-  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.6);
-}
-.stage-avatar-ring-badge.badge-superadmin {
-  background: #3b82f6;
-  color: #fff;
-  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.6);
-}
-.stage-avatar-ring-badge.badge-user {
-  background: #09090b;
-  color: #a1a1aa;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
-  border-color: #27272a;
-}
-
-/* Role Pill Badges (Displayed below participant name) */
-.stage-role-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.66rem;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: var(--radius-xs);
-  letter-spacing: 0;
-  text-transform: none;
-  transition: opacity 0.15s ease;
-}
-.stage-role-pill.badge-owner {
-  background: rgba(239, 68, 68, 0.12);
-  color: #ef4444;
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  box-shadow: none;
-}
-.stage-role-pill.badge-admin {
-  background: rgba(16, 185, 129, 0.12);
-  color: #10b981;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  box-shadow: none;
-}
-.stage-role-pill.badge-superadmin {
-  background: rgba(13, 131, 125, 0.12);
-  color: var(--teal-primary);
-  border: 1px solid rgba(13, 131, 125, 0.3);
-  box-shadow: none;
-}
-.stage-role-pill.badge-user {
-  background: var(--bg-muted);
-  color: var(--text-muted);
-  border: 1px solid var(--border-subtle);
-  box-shadow: none;
-}
-
-/* Video card border matching roles */
-.stage-avatar-card.has-video.role-owner {
-  border: 2px solid #ef4444 !important;
-  box-shadow: var(--shadow-sm) !important;
-}
-.stage-avatar-card.has-video.role-admin {
-  border: 2px solid #10b981 !important;
-  box-shadow: var(--shadow-sm) !important;
-}
-.stage-avatar-card.has-video.role-superadmin {
-  border: 2px solid var(--teal-primary) !important;
-  box-shadow: var(--shadow-sm) !important;
-}
-.stage-avatar-card.has-video.role-user {
-  border: 2px solid var(--border-medium) !important;
-  box-shadow: var(--shadow-sm) !important;
-}
-
-/* Video Header Role Badge */
-.stage-video-role-badge {
-  position: absolute;
-  top: 10px;
-  left: 80px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: var(--radius-full);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  z-index: 3;
-  backdrop-filter: blur(8px);
-}
-.stage-video-role-badge.badge-owner {
-  background: rgba(239, 68, 68, 0.9);
-  color: #fff;
-  box-shadow: var(--shadow-xs);
-}
-.stage-video-role-badge.badge-admin {
-  background: rgba(16, 185, 129, 0.9);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
-}
-.stage-video-role-badge.badge-superadmin {
-  background: rgba(59, 130, 246, 0.9);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
-}
-.stage-video-role-badge.badge-user {
-  background: rgba(9, 9, 11, 0.85);
-  color: #d1d5db;
-  border: 1px solid rgba(39, 39, 42, 0.8);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-}
-
-/* Card hover glow accent */
-.stage-avatar-card.role-owner:hover {
-  border-color: rgba(239, 68, 68, 0.5);
-}
-.stage-avatar-card.role-admin:hover {
-  border-color: rgba(16, 185, 129, 0.5);
-}
-.stage-avatar-card.role-superadmin:hover {
-  border-color: rgba(59, 130, 246, 0.5);
-}
-.stage-avatar-card.role-user:hover {
-  border-color: rgba(0, 0, 0, 0.8);
+.stage-avatar-card.role-superadmin {
+  --stage-role-color: #d4a72c;
 }
 
 /* ==========================================================================

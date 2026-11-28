@@ -3386,9 +3386,8 @@ document.addEventListener('DOMContentLoaded', () => {
     salonRemoteAudioElements.clear();
 
     // Register self in local roster with proper role & badge
-    const isSuper = Boolean(state.currentUser?.role === 'SUPERADMIN' || state.currentUser?.role === 'ADMIN');
-    const selfBadge = isOwner ? 'OWNER' : (isSuper ? 'SUPERADMIN' : 'USER');
-    const selfRole = isOwner ? 'Propriétaire' : (isSuper ? 'SuperAdmin' : 'Participant');
+    const selfBadge = isOwner ? 'OWNER' : (isSuperAdmin ? 'SUPERADMIN' : 'USER');
+    const selfRole = isOwner ? 'Propriétaire' : (isSuperAdmin ? 'SuperAdmin' : 'Participant');
 
     const selfUser = state.currentUser || {
       id: 'self-' + Date.now(),
@@ -3403,7 +3402,7 @@ document.addEventListener('DOMContentLoaded', () => {
     currentSalonRoster.set(selfUser.id, {
       userId: selfUser.id,
       username: selfUser.username,
-      displayName: (selfUser.displayName || selfUser.username) + ' (Vous)',
+      displayName: selfUser.displayName || selfUser.username,
       avatarUrl: selfUser.avatarUrl,
       role: selfRole,
       badgeType: selfBadge,
@@ -3967,21 +3966,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // SALON ROLE BADGES & HIERARCHY
-  // Propriétaire: ROUGE | Admin: VERT | SuperAdmin: BLEU | Membre: NOIR
+  // SALON PARTICIPANT ROLES
   // =========================================================================
   function getParticipantRoleInfo(p) {
-    if (!p) {
-      return {
-        type: 'user',
-        label: 'Membre',
-        icon: '',
-        badgeClass: 'badge-user',
-        cardClass: 'role-user',
-        ringColor: '#09090b',
-      };
-    }
-
     const myId = state.currentUser?.id;
     const isOwner = Boolean(
       p.badgeType === 'OWNER' ||
@@ -3995,7 +3982,7 @@ document.addEventListener('DOMContentLoaded', () => {
       !isOwner && (
         p.badgeType === 'SUPERADMIN' ||
         p.role === 'SuperAdmin' ||
-        (p.userId === myId && (state.currentUser?.role === 'SUPERADMIN' || state.currentUser?.role === 'ADMIN'))
+        (p.userId === myId && isSuperAdminUser(state.currentUser))
       )
     );
 
@@ -4011,39 +3998,23 @@ document.addEventListener('DOMContentLoaded', () => {
       return {
         type: 'owner',
         label: 'Propriétaire',
-        icon: '',
-        badgeClass: 'badge-owner',
-        cardClass: 'role-owner',
-        ringColor: '#ef4444',
       };
     }
     if (isSuperAdmin) {
       return {
         type: 'superadmin',
         label: 'SuperAdmin',
-        icon: '',
-        badgeClass: 'badge-superadmin',
-        cardClass: 'role-superadmin',
-        ringColor: '#3b82f6',
       };
     }
     if (isAdmin) {
       return {
         type: 'admin',
         label: 'Admin',
-        icon: '️',
-        badgeClass: 'badge-admin',
-        cardClass: 'role-admin',
-        ringColor: '#10b981',
       };
     }
     return {
       type: 'user',
       label: 'Membre',
-      icon: '',
-      badgeClass: 'badge-user',
-      cardClass: 'role-user',
-      ringColor: '#09090b',
     };
   }
 
@@ -4164,15 +4135,13 @@ document.addEventListener('DOMContentLoaded', () => {
         voiceStageGrid.appendChild(card);
       }
 
-      // Update card classes with role class (role-owner: Red, role-admin: Green, role-superadmin: Blue, role-user: Black)
-      card.className = `stage-avatar-card ${roleInfo.cardClass} ${p.isSpeaking ? 'is-speaking' : ''} ${p.isCameraOn ? 'has-video' : ''}`;
+      card.className = `stage-avatar-card role-${roleInfo.type} ${p.isSpeaking ? 'is-speaking' : ''} ${p.isCameraOn ? 'has-video' : ''}`;
 
       if (p.isCameraOn) {
         // Video Stream Card
         if (!card.querySelector('.stage-video-stream')) {
           card.innerHTML = `
             <div class="stage-live-badge"><span class="badge-dot pulse"></span> CAMÉRA</div>
-            <span class="stage-video-role-badge ${roleInfo.badgeClass}">${roleInfo.icon} ${roleInfo.label}</span>
             ${p.isMuted ? '<span class="stage-mute-badge" title="Micro coupé"></span>' : ''}
             ${canAdminModerate ? `<button type="button" class="stage-admin-trigger" data-user-id="${userId}" title="Gérer ce participant">️</button>` : ''}
             <div class="stage-video-loading" id="videoLoading_${userId}"><span class="badge-dot pulse"></span> Connexion HD...</div>
@@ -4180,10 +4149,10 @@ document.addEventListener('DOMContentLoaded', () => {
             <video class="stage-video-stream" id="videoEl_${userId}" autoplay playsinline muted></video>
             <div class="stage-video-overlay">
               <div class="stage-name-row stage-name-row-video">
-                <span class="stage-user-name">${escapeHtml(p.displayName || p.name || 'Membre')}</span>
+                <span class="stage-user-name"></span>
+                <span class="stage-participant-role"></span>
                 <span class="stage-gift-badges" data-user-id="${userId}"></span>
               </div>
-              <span class="stage-role-pill ${roleInfo.badgeClass}">${roleInfo.icon} ${roleInfo.label}</span>
             </div>
           `;
         }
@@ -4230,40 +4199,19 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         // Avatar Card
         if (card.querySelector('.stage-video-stream') || !card.querySelector('.stage-avatar-img')) {
-          const flagImg = getFlagImgTag(p.country || 'FR', p.country || 'FR');
           card.innerHTML = `
             <div class="stage-avatar-img-wrap">
               <img src="${resolveSafeAvatar(p.avatarUrl || p.avatar, p.displayName || p.name || 'Membre')}" alt="${escapeHtml(p.displayName || p.name || 'Membre')}" class="stage-avatar-img">
-              <span class="stage-avatar-ring-badge ${roleInfo.badgeClass}" title="${roleInfo.label}">${roleInfo.icon}</span>
             </div>
             ${p.isMuted ? '<span class="stage-mute-badge" title="Micro coupé"></span>' : ''}
             ${canAdminModerate ? `<button type="button" class="stage-admin-trigger" data-user-id="${userId}" title="Gérer ce participant">️</button>` : ''}
             <div class="stage-name-row">
-              <span class="stage-user-name">${escapeHtml(p.displayName || p.name || 'Membre')}</span>
+              <span class="stage-user-name"></span>
+              <span class="stage-participant-role"></span>
               <span class="stage-gift-badges" data-user-id="${userId}"></span>
-              <span>${flagImg}</span>
             </div>
-            <span class="stage-role-pill ${roleInfo.badgeClass}">${roleInfo.icon} ${roleInfo.label}</span>
           `;
         }
-      }
-
-      // Always update dynamic role badge elements if card already exists
-      const ringBadge = card.querySelector('.stage-avatar-ring-badge');
-      if (ringBadge) {
-        ringBadge.className = `stage-avatar-ring-badge ${roleInfo.badgeClass}`;
-        ringBadge.title = roleInfo.label;
-        ringBadge.textContent = roleInfo.icon;
-      }
-      const rolePill = card.querySelector('.stage-role-pill');
-      if (rolePill) {
-        rolePill.className = `stage-role-pill ${roleInfo.badgeClass}`;
-        rolePill.innerHTML = `${roleInfo.icon} ${roleInfo.label}`;
-      }
-      const videoRoleBadge = card.querySelector('.stage-video-role-badge');
-      if (videoRoleBadge) {
-        videoRoleBadge.className = `stage-video-role-badge ${roleInfo.badgeClass}`;
-        videoRoleBadge.innerHTML = `${roleInfo.icon} ${roleInfo.label}`;
       }
 
       // Always update dynamic avatar and name if card already exists
@@ -4278,10 +4226,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const stageNameEl = card.querySelector('.stage-user-name');
       if (stageNameEl) {
-        const expectedName = escapeHtml(p.displayName || p.name || 'Membre');
+        const expectedName = p.displayName || p.name || p.username || 'Membre';
         if (stageNameEl.textContent !== expectedName) {
           stageNameEl.textContent = expectedName;
         }
+      }
+      const roleLabel = card.querySelector('.stage-participant-role');
+      if (roleLabel && roleLabel.textContent !== roleInfo.label) {
+        roleLabel.textContent = roleInfo.label;
+        if (stageNameEl) stageNameEl.title = roleInfo.label;
       }
 
       // Update persistent gift badges next to participant's username
@@ -4406,14 +4359,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     participants.forEach((p) => {
-      if (p.userId === myId) {
-        currentSalonRoster.set(p.userId, {
-          ...p,
-          displayName: (p.displayName || p.username) + ' (Vous)',
-        });
-      } else {
-        currentSalonRoster.set(p.userId, p);
-      }
+      currentSalonRoster.set(p.userId, p);
     });
 
     renderVoiceStage();
@@ -9632,7 +9578,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const p = currentSalonRoster.get(uid);
       if (p) {
         if (newAvatar) { p.avatarUrl = newAvatar; p.avatar = newAvatar; }
-        if (newName) p.displayName = isMe ? (newName + ' (Vous)') : newName;
+        if (newName) p.displayName = newName;
         if (newCountry) p.country = newCountry;
       }
       if (typeof renderVoiceStage === 'function') {
@@ -9649,7 +9595,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (newName) {
       const stageNameEl = document.querySelector(`#stageUser_${uid} .stage-user-name`);
-      if (stageNameEl) stageNameEl.textContent = isMe ? (newName + ' (Vous)') : newName;
+      if (stageNameEl) stageNameEl.textContent = newName;
     }
 
     // 8. Update all Salon Chat message avatars from this user in active salon
