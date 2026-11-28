@@ -2658,7 +2658,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const isOnline = activeOnlineUserIds.has(friend.id);
         const statusClass = isOnline ? 'online' : 'offline';
         const statusLabel = isOnline ? 'En ligne' : 'Hors ligne';
-        const flagTag = getFlagImgTag(friend.country, friend.country);
         const friendNameFallback = friend.name || friend.username || 'Ami';
         const customFriendAv = resolveSafeAvatar((friend.id && localStorage.getItem(`wafatalk_avatar_${friend.id}`)) || friend.avatar || friend.avatarUrl, friendNameFallback);
         const favBadge = friend.isFavorite ? `<span class="friend-fav-star" title="Ami favori">⭐</span>` : '';
@@ -2676,7 +2675,6 @@ document.addEventListener('DOMContentLoaded', () => {
               <div style="display:flex;align-items:center;gap:5px;min-width:0;">
                 ${favBadge}
                 <span class="friend-name">${escapeHtml(friend.name || friend.username)}</span>
-                <span style="display:inline-flex;align-items:center;flex-shrink:0;">${flagTag}</span>
               </div>
               <span class="friend-activity ${statusClass}">
                 <span class="activity-status-dot ${statusClass}"></span>
@@ -2775,7 +2773,6 @@ document.addEventListener('DOMContentLoaded', () => {
       cachedExploreUsers = exploreUsers;
       exploreUsers.forEach(u => {
         const isOnline = activeOnlineUserIds.has(u.id);
-        const flagTag = getFlagImgTag(u.country, u.country);
         const customExploreAv = resolveSafeAvatar((u.id && localStorage.getItem(`wafatalk_avatar_${u.id}`)) || u.avatar || u.avatarUrl, u.name || u.username);
         const item = document.createElement('div');
         item.className = `friend-item ${isOnline ? 'online' : 'offline'}`;
@@ -2807,7 +2804,6 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="friend-meta">
               <div style="display:flex;align-items:center;gap:5px;">
                 <span class="friend-name">${u.name || u.username}</span>
-                <span>${flagTag}</span>
               </div>
               <span class="friend-activity" style="font-size:0.72rem;color:var(--text-muted);">${u.socialStatus ? `💖 ${u.socialStatus}` : (u.role || '')}</span>
             </div>
