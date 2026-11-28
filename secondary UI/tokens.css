@@ -1,7 +1,9 @@
-/* WafaTalk Tinder-Inspired Editorial Design System
- * Primary: Burgundy Wine oklch(24% 0.12 18) & Poppy Coral oklch(62% 0.24 25)
- * Secondary: Cosmic Indigo oklch(18% 0.08 285) & Warm Ivory oklch(98.5% 0.008 85)
- * Typography: Outfit (Display) · Plus Jakarta Sans (UI) · Instrument Serif (Editorial Quote)
+/* WafaTalk — Late-Night Broadcast Editorial System
+ * Direction: "late-night radio broadcast" — dark editorial, magazine masthead type,
+ * serif pull-quotes, mono data readouts. One color (poppy coral) carries the accent.
+ * Palette: warm near-black base #0A0908 · wine deep #680C16 · poppy coral #EA2844
+ * Type: Outfit (Display 800) · Instrument Serif (quotes) · Plus Jakarta Sans (UI) · JetBrains Mono (data)
+ * No purple/indigo, no gradient hero, no system fonts.
  */
 
 :root {
@@ -27,44 +29,64 @@
   --text-3xl: 2.25rem;
   --text-4xl: 3rem;
   --text-hero: clamp(2.5rem, 5.5vw, 4.25rem);
+  /* Editorial hierarchy — big gaps, few stops (type & space do the work) */
+  --type-masthead: clamp(1.5rem, 1rem + 2vw, 2rem);
+  --type-pullquote: clamp(1.15rem, 0.9rem + 1vw, 1.55rem);
+  --type-overline: 0.7rem;
+  --type-data: 0.72rem;
+  --tracking-overline: 0.18em;
+  --tracking-data: 0.08em;
+  --display-weight: 800;
 
-  /* Fonts */
-  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Fonts — Outfit (masthead) · Instrument Serif (pull-quotes) · Plus Jakarta Sans (UI) · JetBrains Mono (data readouts) */
+  --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Outfit', sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
 
-  /* Tinder-Inspired Color System */
+  /* Late-Night Broadcast Color System (dark-first; salon = broadcast surface) */
+  --color-broadcast-base: #0a0908;      /* warm near-black page base */
+  --color-broadcast-surface: #151210;   /* panels */
+  --color-broadcast-raised: #1e1a17;    /* buttons, controls bar */
+  --color-broadcast-muted: #100e0c;     /* recessed / input bg */
+
+  --color-cream-text: #f2ede6;          /* primary text */
+  --color-cream-muted: #8e857b;         /* secondary text */
+  --color-cream-faint: #55504a;        /* muted / disabled */
+
+  --color-wine-deep: #680c16;           /* secondary fills, owner badge */
+  --color-wine-tint: rgba(104, 12, 22, 0.42);
+  --color-coral-flame: #ea2844;         /* THE accent — live dot, speaking ring, CTA */
+  --color-coral-bright: #ff5964;        /* speaking pulse on dark */
+  --color-coral-soft: rgba(234, 40, 68, 0.14);
+
+  --color-speaking: #2fbf71;            /* success / live state */
+  --color-mute: #55504a;
+
+  /* Legacy name bridges (kept for app compatibility) */
   --color-wine-dark: #3a060d;
-  --color-wine-base: #5c0d16;
-  --color-wine-deep: #680c16;
+  --color-wine-base: var(--color-wine-deep);
   --color-wine-light: #83121f;
-
-  --color-cosmic-dark: #080614;
-  --color-cosmic-base: #0d0c22;
-  --color-cosmic-card: #13102d;
-
-  --color-coral-flame: #ea2844;
-  --color-coral-hover: #d11e38;
-  --color-coral-soft: rgba(234, 40, 68, 0.12);
-
-  --color-ivory-bg: #faf8f5;
-  --color-ivory-surface: #ffffff;
-  --color-ivory-card: #fffaf7;
-  --color-ivory-muted: #f4ede4;
-
-  --color-ink-display: #111116;
-  --color-ink-body: #27272a;
-  --color-ink-muted: #52525b;
-  --color-ink-light: #71717a;
+  --color-cosmic-dark: #060504;
+  --color-cosmic-base: #141110;
+  --color-cosmic-card: #1a1715;
+  --color-coral-hover: #c81f37;
+  --color-coral-soft: var(--color-coral-soft);
+  --color-ivory-bg: #f2ede6;
+  --color-ivory-surface: #fbf8f3;
+  --color-ivory-card: #f7f2ea;
+  --color-ivory-muted: #ece5d9;
+  --color-ink-display: #14110f;
+  --color-ink-body: #2a2622;
+  --color-ink-muted: #5c5751;
+  --color-ink-light: #8a847c;
   --color-paper-pure: #ffffff;
+  --color-border-subtle: rgba(242, 237, 230, 0.09);
+  --color-border-dark: rgba(242, 237, 230, 0.16);
 
-  --color-border-subtle: rgba(0, 0, 0, 0.07);
-  --color-border-dark: rgba(255, 255, 255, 0.12);
-
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
+  --color-success: var(--color-speaking);
+  --color-warning: #e0a52e;
+  --color-danger: var(--color-coral-flame);
 
   /* Elevated Shadows */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -96,18 +118,20 @@
 }
 
 [data-theme="dark"] {
-  --color-paper: #09090b;
-  --color-paper-elevated: #18181b;
-  --color-ink: #fafafa;
-  --color-ink-soft: #a1a1aa;
-  --color-border: rgba(255, 255, 255, 0.1);
-  --color-ivory-bg: #09090b;
-  --color-ivory-surface: #18181b;
-  --color-ink-display: #fafafa;
-  --color-ink-body: #e4e4e7;
-  --color-ink-muted: #a1a1aa;
-  --bg-surface: #09090b;
-  --bg-surface-elevated: #18181b;
-  --text-main: #fafafa;
-  --text-secondary: #a1a1aa;
+  /* Dark theme = the broadcast register: warm near-black, cream text, coral accent */
+  --color-paper: var(--color-broadcast-base);
+  --color-paper-elevated: var(--color-broadcast-surface);
+  --color-ink: var(--color-cream-text);
+  --color-ink-soft: var(--color-cream-muted);
+  --color-border: var(--color-broadcast-border, rgba(242, 237, 230, 0.09));
+  --color-ivory-bg: var(--color-broadcast-base);
+  --color-ivory-surface: var(--color-broadcast-surface);
+  --color-ink-display: var(--color-cream-text);
+  --color-ink-body: var(--color-cream-text);
+  --color-ink-muted: var(--color-cream-muted);
+  --bg-surface: var(--color-broadcast-base);
+  --bg-surface-elevated: var(--color-broadcast-surface);
+  --text-main: var(--color-cream-text);
+  --text-secondary: var(--color-cream-muted);
+  --color-focus: var(--color-cream-text);
 }
