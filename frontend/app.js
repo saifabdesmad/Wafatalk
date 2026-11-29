@@ -4099,6 +4099,10 @@ document.addEventListener('DOMContentLoaded', () => {
     event.preventDefault();
     const message = salonFooterMessage.value.trim();
     if (!message || !state.currentRoom) return;
+    if (!socket?.connected) {
+      showToast('Connexion au salon indisponible. Votre message est conservé.', 'coral');
+      return;
+    }
     const draft = chatInputText.value;
     chatInputText.value = message;
     chatForm.requestSubmit();
@@ -5275,6 +5279,10 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const text = chatInputText.value.trim();
     if (!text || !state.currentRoom) return;
+    if (!socket?.connected) {
+      showToast('Connexion au salon indisponible. Votre message est conservé.', 'coral');
+      return;
+    }
 
     if (socket && socket.connected) {
       if (activeWhisperTarget) {
