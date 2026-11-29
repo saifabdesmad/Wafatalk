@@ -10987,3 +10987,77 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   overflow-wrap: anywhere;
 }
 .salon-invite-notifications button + button { margin-inline-start: 8px; }
+
+/* Salon workspace */
+.salon-modal-body { height: auto; }
+.salon-roster, .salon-stage-empty, .salon-footer-composer, .salon-footer-send { display: none; }
+.salon-room-footer {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  gap: 12px;
+  padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+}
+.salon-room-footer .voice-controls-bar {
+  position: static;
+  transform: none;
+  width: auto;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+@media (min-width: 769px) {
+  .salon-modal-body { grid-template-columns: minmax(225px, 29%) minmax(0, 1fr) minmax(154px, 16%); }
+  .salon-modal-body > * { min-width: 0; min-height: 0; }
+  .salon-modal-header { padding: 12px 24px; }
+  .voice-stage-container { padding: 16px; }
+  .voice-stage-grid:not(:has(.has-video)) { display: none; }
+  .voice-stage-grid .stage-avatar-card:not(.has-video) { display: none; }
+  .voice-stage-grid:not(:has(.has-video)) ~ .salon-stage-empty {
+    display: block;
+    margin: auto;
+    max-width: 360px;
+    padding: 20px 24px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    text-align: center;
+  }
+  .salon-roster {
+    display: flex;
+    flex-direction: column;
+    border-inline-start: 1px solid var(--border-medium);
+    background: var(--bg-surface);
+  }
+  .salon-roster h3 { padding: 14px 12px; background: var(--teal-soft-bg); font-size: .875rem; }
+  .salon-roster ul { overflow: auto; margin: 0; padding: 0; list-style: none; }
+  .salon-roster li { display: flex; align-items: center; padding: 4px 8px; border-bottom: 1px solid var(--border-subtle); }
+  .salon-roster-member { display: flex; flex: 1; min-width: 0; align-items: center; gap: 8px; text-align: start; min-height: 40px; }
+  .salon-roster-member span { overflow-wrap: anywhere; }
+  .salon-roster-member img { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; border: 2px solid var(--stage-role-color, #000); }
+  .salon-roster-manage { min-width: 30px; min-height: 36px; }
+  .salon-roster .role-owner { --stage-role-color: #ef4444; }
+  .salon-roster .role-admin { --stage-role-color: #10b981; }
+  .salon-roster .role-superadmin { --stage-role-color: #d4a72c; }
+  .salon-footer-composer { display: flex; flex: 1; min-width: 0; }
+  .salon-footer-composer input {
+    width: 100%;
+    min-width: 0;
+    min-height: 72px;
+    padding: 12px;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-lg);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: clamp(1rem, 2vw, 1.45rem);
+  }
+  .salon-footer-send { display: inline-flex; align-self: center; min-height: 48px; }
+  .salon-room-footer .voice-ctrl-btn { justify-content: center; min-width: 52px; border: 1px solid var(--border-subtle); }
+  .salon-room-footer .btn-leave-room { display: none; }
+}

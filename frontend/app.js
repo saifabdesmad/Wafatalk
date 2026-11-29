@@ -4092,12 +4092,26 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // D. Render Voice & Video Stage Grid (Targeted updates preserving playing videos)
+  const salonRosterList = document.getElementById('salonRosterList');
+  const salonFooterMessage = document.getElementById('salonFooterMessage');
+
+  document.getElementById('salonFooterComposer').addEventListener('submit', event => {
+    event.preventDefault();
+    const message = salonFooterMessage.value.trim();
+    if (!message || !state.currentRoom) return;
+    const draft = chatInputText.value;
+    chatInputText.value = message;
+    chatForm.requestSubmit();
+    salonFooterMessage.value = '';
+    chatInputText.value = draft;
+  });
+
   function renderVoiceStage() {
     if (!voiceStageGrid) return;
 
     const count = currentSalonRoster.size;
     if (chatParticipantsCount) {
-      chatParticipantsCount.textContent = `${count} participant${count > 1 ? 's' : ''}`;
+      chatParticipantsCount.textContent = `Utilisateurs (${count})`;
     }
 
     const myId = state.currentUser?.id;
@@ -4299,6 +4313,40 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Remove any cards whose users left
+    const focusedUser = document.activeElement?.closest('#salonRosterList li')?.dataset.userId;
+    salonRosterList.replaceChildren(...Array.from(currentSalonRoster, ([userId, participant]) => {
+      const name = participant.displayName || participant.name || participant.username || 'Membre';
+      const row = document.createElement('li');
+      row.dataset.userId = userId;
+      row.className = 'role-' + getParticipantRoleInfo(participant).type;
+      const member = document.createElement(userId === myId || userId.startsWith('self-') ? 'span' : 'button');
+      member.className = 'salon-roster-member';
+      if (member.tagName === 'BUTTON') {
+        member.type = 'button';
+        member.title = 'Écrire en privé à ' + name;
+        member.onclick = () => setWhisperTarget(participant);
+      }
+      const avatar = document.createElement('img');
+      avatar.src = resolveSafeAvatar(participant.avatarUrl || participant.avatar, name);
+      avatar.alt = '';
+      const label = document.createElement('span');
+      label.textContent = name;
+      member.append(avatar, label);
+      row.append(member);
+      const trigger = document.getElementById('stageUser_' + userId)?.querySelector('.stage-admin-trigger');
+      if (trigger) {
+        const manage = document.createElement('button');
+        manage.type = 'button';
+        manage.className = 'salon-roster-manage';
+        manage.textContent = '⋯';
+        manage.setAttribute('aria-label', 'Gérer ' + name);
+        manage.onclick = () => trigger.click();
+        row.append(manage);
+      }
+      return row;
+    }));
+    if (focusedUser) Array.from(salonRosterList.children).find(row => row.dataset.userId === focusedUser)?.querySelector('button')?.focus({ preventScroll: true });
+
     const allCards = voiceStageGrid.querySelectorAll('.stage-avatar-card');
     allCards.forEach(c => {
       const uId = c.id.replace('stageUser_', '');
@@ -4310,7 +4358,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Update participant count in header dynamically
     if (chatParticipantsCount) {
       const count = currentSalonRoster.size;
-      chatParticipantsCount.textContent = `${count} participant${count > 1 ? 's' : ''}`;
+      chatParticipantsCount.textContent = `Utilisateurs (${count})`;
     }
 
     if (miniSalonWidget && !miniSalonWidget.classList.contains('hidden')) {

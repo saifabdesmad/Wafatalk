@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261128-invites">
+  <link rel="stylesheet" href="styles.css?v=20261129-chat">
 </head>
 <body>
 
@@ -803,8 +803,7 @@
         <!-- Left Side: Real-time Salon Chat Stream (Messages Section) -->
         <div class="salon-chat-panel">
           <div class="chat-panel-header">
-            <h4>Discussion en Direct</h4>
-            <span class="chat-users-online" id="chatParticipantsCount">1 participant</span>
+            <h4>Discussion en direct</h4>
           </div>
 
           <div class="chat-messages-scroll" id="chatMessagesScroll">
@@ -873,7 +872,17 @@
             <!-- Populated dynamically via app.js - all members equal -->
           </div>
 
-          <!-- Floating Voice Controls Bar -->
+          <p class="salon-stage-empty">Aucune conversation vidéo pour le moment.</p>
+        </div>
+        <aside class="salon-roster" aria-labelledby="chatParticipantsCount">
+          <h3 id="chatParticipantsCount">Utilisateurs (0)</h3>
+          <ul id="salonRosterList"></ul>
+        </aside>
+      </div>
+      <footer class="salon-room-footer">
+        <form id="salonFooterComposer" class="salon-footer-composer">
+          <input id="salonFooterMessage" aria-label="Message dans le salon" placeholder="Écrivez votre message ici…" autocomplete="off" required>
+        </form>
           <div class="voice-controls-bar glass-panel">
             <button type="button" class="voice-ctrl-btn active" id="btnToggleMic" title="Microphone">
               <svg class="mic-on-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
@@ -902,12 +911,10 @@
               <span class="ctrl-label">Quitter</span>
             </button>
           </div>
-        </div>
-
-      </div>
+          <button type="submit" form="salonFooterComposer" class="btn btn-primary salon-footer-send">Envoyer</button>
+      </footer>
     </div>
   </div>
-
 
   <!-- ============================================================ -->
   <!-- MODAL : BOUTIQUE « COUP DE CŒUR & CADEAUX » (20 GIFTS)       -->
@@ -2873,7 +2880,7 @@
   <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
 
   <!-- Main JavaScript File -->
-  <script src="app.js?v=20261128-invites"></script>
+  <script src="app.js?v=20261129-chat"></script>
   <aside id="salonInviteNotifications" class="salon-invite-notifications" aria-label="Invitations aux salons" aria-live="polite"></aside>
 </body>
 </html>
